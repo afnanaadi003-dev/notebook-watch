@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notebook — Watch, Read & Master Every Subject</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for sleek academic interface */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Custom range slider for video scrubber */
+    input[type=range].video-scrubber {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type=range].video-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 14px;
+      width: 14px;
+      border-radius: 50%;
+      background: #6366f1;
+      cursor: pointer;
+      margin-top: -5px;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.9);
+    }
+    input[type=range].video-scrubber::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 4px;
+      cursor: pointer;
+      border-radius: 9999px;
+    }
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+    .animate-slide-visual {
+      animation: pulseSlow 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="flex items-center justify-between h-16 px-3 sm:px-6 gap-2 sm:gap-4">
+      <!-- Left: Menu Toggle & Logo -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="sidebarToggleBtn" aria-label="Toggle Menu" class="p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <a href="#" id="logoHomeBtn" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-blue-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+              <polygon points="10 8 15 11 10 14 10 8" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-extrabold text-lg sm:text-xl tracking-tight leading-none bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300">Notebook</span>
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 hidden sm:inline">Watch &amp; Read</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center: Search Bar -->
+      <div class="flex-1 max-w-2xl mx-auto">
+        <div class="relative flex items-center">
+          <div class="relative w-full">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search 10,000 lessons: Coding, AI, Physics, Chemistry, Math, Economy..."
+              class="w-full pl-10 pr-20 py-2 sm:py-2.5 text-sm bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-800 transition placeholder:text-slate-400"
+            />
+            <button id="clearSearchBtn" class="hidden absolute right-11 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <button id="searchSubmitBtn" title="Search" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-xl transition">
+              Go
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Study Stats, Notebook Drawer, Dark Mode -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <button id="openMyNotebookBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70 text-xs sm:text-sm font-semibold transition">
+          <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+          <span class="hidden md:inline">My Notebook</span>
+          <span id="savedNotesBadge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-indigo-600 text-white font-bold">0</span>
+        </button>
+
+        <button id="darkModeToggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- HORIZONTAL TOPIC PILL BAR -->
+    <div class="border-t border-slate-100 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 px-3 sm:px-6 py-2.5">
+      <div id="categoryPillBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div class="flex min-h-[calc(100vh-7.25rem)]">
+    <!-- LEFT SIDEBAR -->
+    <aside id="appSidebar" class="fixed lg:sticky top-[7.25rem] left-0 z-30 h-[calc(100vh-7.25rem)] w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 overflow-y-auto shrink-0">
+      <div class="p-3 space-y-5">
+        <!-- Navigation Views -->
+        <div class="space-y-1">
+          <button data-nav="explore" class="nav-view-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            <span>Explore 10,000 Videos</span>
+          </button>
+          <button data-nav="saved" class="nav-view-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <span class="flex items-center gap-3">
+              <i data-lucide="bookmark" class="w-4 h-4"></i>
+              <span>Study List (Saved)</span>
+            </span>
+            <span id="sidebarSavedCount" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700">0</span>
+          </button>
+          <button data-nav="notebooks" class="nav-view-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <span class="flex items-center gap-3">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              <span>My Study Notes</span>
+            </span>
+            <span id="sidebarNotesCount" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700">0</span>
+          </button>
+        </div>
+
+        <hr class="border-slate-200 dark:border-slate-800" />
+
+        <!-- Difficulty Filter -->
+        <div>
+          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Study Difficulty</p>
+          <div class="space-y-1" id="difficultyFilterGroup">
+            <button data-diff="All" class="diff-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <span>All Levels</span>
+              <span class="text-slate-400">10,000</span>
+            </button>
+            <button data-diff="Beginner" class="diff-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+              <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Beginner</span>
+              <span class="text-slate-400">3,334</span>
+            </button>
+            <button data-diff="Intermediate" class="diff-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+              <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Intermediate</span>
+              <span class="text-slate-400">3,333</span>
+            </button>
+            <button data-diff="Advanced" class="diff-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+              <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Advanced</span>
+              <span class="text-slate-400">3,333</span>
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-slate-200 dark:border-slate-800" />
+
+        <!-- All 13 Study Disciplines -->
+        <div>
+          <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">13 Study Disciplines</p>
+          <div id="sidebarTopicList" class="space-y-0.5">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-950/50 z-20 hidden lg:hidden"></div>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+      <!-- EXPLORE / CATALOG VIEW -->
+      <section id="catalogView">
+        <!-- Catalog Header & Live Count + Sort -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h1 id="catalogHeading" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">All Study Lectures &amp; Readings</h1>
+              <span id="liveCountBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                Showing 10,000 study videos
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Click any lesson to launch the interactive Watch &amp; Read split study studio with notes and quizzes.</p>
+          </div>
+
+          <!-- Sort & Jump Controls -->
+          <div class="flex items-center gap-2 shrink-0">
+            <select id="sortSelect" aria-label="Sort videos" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="featured">Sort: Recommended</option>
+              <option value="views">Most Viewed</option>
+              <option value="newest">Newest Uploads</option>
+              <option value="duration_asc">Shortest Lessons</option>
+              <option value="duration_desc">Deep Dives (Longest)</option>
+            </select>
+            <button id="randomLessonBtn" title="Pick a random study video from 10,000" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+              <i data-lucide="shuffle" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Surprise Study</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Video Grid -->
+        <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <!-- Cards rendered dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden py-20 text-center max-w-md mx-auto">
+          <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-4 text-slate-400">
+            <i data-lucide="search-x" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">No study videos found</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try adjusting your topic filter, difficulty level, or search keywords across our 10,000-lecture library.</p>
+          <button id="resetFiltersBtn" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+            Reset All Filters
+          </button>
+        </div>
+
+        <!-- Load More / Pagination Sentinel -->
+        <div id="paginationFooter" class="mt-10 flex flex-col items-center justify-center gap-3">
+          <p id="paginationProgressText" class="text-xs font-medium text-slate-500 dark:text-slate-400">Loaded 24 of 10,000 videos</p>
+          <div class="flex items-center gap-3">
+            <button id="loadMoreBtn" class="px-6 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-200 shadow-sm transition">
+              Load 24 More Lessons
+            </button>
+            <button id="scrollToTopBtn" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition" title="Back to top">
+              <i data-lucide="arrow-up" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY NOTEBOOK OVERVIEW VIEW -->
+      <section id="notebooksView" class="hidden max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
+              <i data-lucide="notebook-pen" class="w-6 h-6 text-indigo-600 dark:text-indigo-400"></i>
+              My Personal Study Notebook
+            </h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">All timestamped notes you have written while watching and reading lessons are saved automatically.</p>
+          </div>
+          <button id="backToExploreFromNotes" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition self-start">
+            Browse 10,000 Videos
+          </button>
+        </div>
+        <div id="allSavedNotesContainer" class="space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- WATCH & READ INTERACTIVE STUDY MODAL / WORKSPACE                      -->
+  <!-- ===================================================================== -->
+  <div id="watchReadModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950">
+      <!-- Top Bar of Study Workspace -->
+      <div class="sticky top-0 z-20 flex items-center justify-between px-4 sm:px-6 h-14 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="closeWatchModalBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 transition shrink-0">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back to Library</span>
+          </button>
+          <span id="modalTopicPill" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 shrink-0">Coding</span>
+          <h2 id="modalHeaderTitle" class="text-sm font-bold text-slate-800 dark:text-slate-200 truncate">Lesson Title</h2>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="toggleSplitViewBtn" class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i data-lucide="columns-2" class="w-3.5 h-3.5 text-indigo-500"></i>
+            <span>Watch &amp; Read Split Mode</span>
+          </button>
+          <button id="closeWatchModalXBtn" aria-label="Close" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Study Workspace Grid -->
+      <div class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- LEFT / PRIMARY COLUMN (7 cols on lg): Simulated Video Player + Metadata + Tabs -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <!-- INTERACTIVE SIMULATED LESSON PLAYER -->
+          <div class="rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 shadow-xl">
+            <!-- Visual Lesson Canvas / Animated Slide Stage -->
+            <div id="playerVisualStage" class="relative aspect-video w-full bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex flex-col justify-between p-5 sm:p-8 select-none overflow-hidden">
+              <!-- Decorative Grid Overlay -->
+              <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#818cf8 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+              <!-- Top HUD inside Video -->
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span id="playerChapterBadge" class="px-2.5 py-1 rounded-lg bg-white/10 backdrop-blur-md text-white text-xs font-mono font-semibold border border-white/15">
+                    Chapter 1/4: Foundations
+                  </span>
+                  <span id="playerQualityBadge" class="px-2 py-0.5 rounded bg-indigo-500/30 text-indigo-200 text-[11px] font-mono font-bold border border-indigo-400/30">
+                    1080p HD
+                  </span>
+                </div>
+                <span id="playerLiveStatus" class="flex items-center gap-1.5 text-xs font-medium text-emerald-300 bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-500/30">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  Interactive Lecture
+                </span>
+              </div>
+
+              <!-- Center Animated Slide Content -->
+              <div id="playerSlideContent" class="relative z-10 my-auto py-2 text-center max-w-2xl mx-auto animate-slide-visual">
+                <div id="slideIconContainer" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mx-auto mb-3 text-indigo-300 shadow-lg">
+                  <i data-lucide="cpu" class="w-7 h-7"></i>
+                </div>
+                <h3 id="slideHeading" class="text-lg sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+                  Core Principles &amp; Mental Models
+                </h3>
+                <p id="slideBody" class="mt-2 text-xs sm:text-sm text-slate-200/90 leading-relaxed max-w-xl mx-auto">
+                  Visualizing structural relationships, fundamental laws, and real-world applications in real time.
+                </p>
+                <div id="slideFormulaBox" class="mt-3 inline-block px-4 py-1.5 rounded-xl bg-slate-950/70 border border-indigo-400/30 font-mono text-xs sm:text-sm text-indigo-300">
+                  f(x) = lim (h→0) [f(x+h) - f(x)] / h
+                </div>
+              </div>
+
+              <!-- Bottom Subtitles / Captions Bar -->
+              <div class="relative z-10 text-center">
+                <span id="playerSubtitleText" class="inline-block px-3.5 py-1.5 rounded-xl bg-black/65 backdrop-blur-sm text-white/95 text-xs sm:text-sm font-medium max-w-xl">
+                  "Let's break down this core concept step by step so you can apply it immediately."
+                </span>
+              </div>
+
+              <!-- Center Big Play Overlay when paused -->
+              <button id="centerPlayOverlay" aria-label="Play Lesson" class="absolute inset-0 z-20 flex items-center justify-center bg-black/25 hover:bg-black/15 transition group">
+                <div class="w-16 h-16 rounded-full bg-indigo-600/95 group-hover:scale-110 text-white flex items-center justify-center shadow-2xl shadow-indigo-600/50 transition-transform">
+                  <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
+                </div>
+              </button>
+            </div>
+
+            <!-- VIDEO CONTROLS & CHAPTER SCRUBBER -->
+            <div class="bg-slate-950 px-4 py-3 space-y-2.5 border-t border-slate-800">
+              <!-- Chapter Markers Bar -->
+              <div id="chapterMarkersBar" class="grid grid-cols-4 gap-1.5">
+                <!-- Populated dynamically -->
+              </div>
+
+              <!-- Progress Range Slider -->
+              <div class="flex items-center gap-3">
+                <input id="videoScrubber" type="range" min="0" max="100" value="0" step="0.1" class="video-scrubber w-full" />
+              </div>
+
+              <!-- Bottom Controls Row -->
+              <div class="flex flex-wrap items-center justify-between gap-2 text-slate-200">
+                <div class="flex items-center gap-2 sm:gap-3">
+                  <button id="playPauseBtn" class="p-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition" title="Play / Pause">
+                    <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                  </button>
+                  <button id="rewindBtn" class="p-2 rounded-xl hover:bg-slate-800 text-slate-300 transition" title="Rewind 15s">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                  </button>
+                  <button id="forwardBtn" class="p-2 rounded-xl hover:bg-slate-800 text-slate-300 transition" title="Forward 15s">
+                    <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                  </button>
+                  <span id="timeDisplay" class="text-xs font-mono text-slate-300">00:00 / 18:40</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <!-- Quick Timestamp Note Button -->
+                  <button id="quickTimestampNoteBtn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold transition">
+                    <i data-lucide="pin" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Pin Timestamp Note</span>
+                  </button>
+
+                  <!-- Speed Selector -->
+                  <select id="playbackSpeedSelect" aria-label="Playback Speed" class="px-2 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-mono font-semibold text-slate-200 focus:outline-none">
+                    <option value="1">1x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="2">2x</option>
+                  </select>
+
+                  <!-- Quality Selector -->
+                  <select id="qualitySelect" aria-label="Video Quality" class="px-2 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-mono font-semibold text-slate-200 focus:outline-none">
+                    <option value="1080p HD">1080p</option>
+                    <option value="4K UHD">4K</option>
+                    <option value="720p">720p</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIDEO TITLE, EDUCATOR CHANNEL & ACTION BAR -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="detailTopicBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Topic</span>
+              <span id="detailDifficultyBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Intermediate</span>
+              <span id="detailVideoIdBadge" class="text-xs font-mono text-slate-400">Lesson #00001</span>
+            </div>
+
+            <h1 id="detailTitle" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">
+              Complete Masterclass Title
+            </h1>
+
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <!-- Educator Info + Subscribe -->
+              <div class="flex items-center gap-3">
+                <div id="detailChannelAvatar" class="w-11 h-11 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shrink-0">
+                  DR
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <p id="detailChannelName" class="text-sm font-bold text-slate-900 dark:text-white">Dr. Evelyn Reed</p>
+                    <i data-lucide="badge-check" class="w-4 h-4 text-indigo-500"></i>
+                  </div>
+                  <p id="detailMetaStats" class="text-xs text-slate-500 dark:text-slate-400">245K students • 142K views • 3 days ago</p>
+                </div>
+                <button id="subscribeBtn" class="ml-2 px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 text-xs font-bold transition">
+                  Subscribe
+                </button>
+              </div>
+
+              <!-- Like, Save to Study List, Copy Outline -->
+              <div class="flex items-center gap-2 flex-wrap">
+                <button id="likeVideoBtn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
+                  <i data-lucide="thumbs-up" class="w-4 h-4"></i>
+                  <span id="likeCountLabel">4.2K</span>
+                </button>
+                <button id="bookmarkVideoBtn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
+                  <i data-lucide="bookmark" class="w-4 h-4"></i>
+                  <span id="bookmarkBtnLabel">Save Study</span>
+                </button>
+                <button id="copyOutlineBtn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span>Copy Outline</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- UP NEXT / RELATED STUDY VIDEOS (Bottom of left column on desktop) -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2">
+                <i data-lucide="layers" class="w-4 h-4 text-indigo-500"></i>
+                Up Next in This Discipline
+              </h3>
+              <span class="text-xs text-slate-400">From 10,000-video library</span>
+            </div>
+            <div id="relatedVideosList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT / COMPANION STUDY COLUMN (5 cols on lg): READ + PERSONAL NOTEBOOK + QUIZ -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col h-full">
+            <!-- Companion Tabs Header -->
+            <div class="grid grid-cols-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-1.5 gap-1">
+              <button data-companion-tab="read" class="companion-tab-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm transition">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span>Read Notes</span>
+              </button>
+              <button data-companion-tab="notebook" class="companion-tab-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                <span>Scratchpad</span>
+              </button>
+              <button data-companion-tab="quiz" class="companion-tab-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                <i data-lucide="help-circle" class="w-4 h-4"></i>
+                <span>Quiz Check</span>
+              </button>
+            </div>
+
+            <!-- TAB 1: READ STUDY ARTICLE & FORMULAS -->
+            <div id="tabPanelRead" class="p-5 space-y-5 overflow-y-auto max-h-[75vh]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Structured Study Companion</span>
+                <button id="downloadStudySheetBtn" class="flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Download .TXT</span>
+                </button>
+              </div>
+
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">Executive Reading Summary</h3>
+                <p id="readSummaryText" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Detailed structured explanation of the topic.
+                </p>
+              </div>
+
+              <!-- Key Formula / Syntax / Framework Box -->
+              <div class="p-4 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-1.5">Core Formula / Mental Framework</p>
+                <pre id="readFormulaBlock" class="font-mono text-xs sm:text-sm text-slate-900 dark:text-indigo-200 whitespace-pre-wrap leading-relaxed"></pre>
+              </div>
+
+              <!-- Key Takeaways Bullet Points -->
+              <div>
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-2.5">Key Study Concepts &amp; Definitions</h4>
+                <ul id="readKeyPointsList" class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                  <!-- Populated dynamically -->
+                </ul>
+              </div>
+
+              <!-- Recommended Reading / Case Study -->
+              <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <p class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 mb-1">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+                  Applied Study Case
+                </p>
+                <p id="readCaseStudyText" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- TAB 2: PERSONAL NOTEBOOK SCRATCHPAD -->
+            <div id="tabPanelNotebook" class="hidden p-5 flex-col gap-4 flex-1">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Lesson Scratchpad</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Saved automatically to your browser's Notebook.</p>
+                </div>
+                <button id="insertTimestampBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-bold hover:bg-indigo-100 transition">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                  <span id="insertTimestampLabel">+ 00:00</span>
+                </button>
+              </div>
+
+              <textarea
+                id="lessonNoteTextarea"
+                rows="11"
+                placeholder="Write your study notes, key formulas, or questions here... Click '+ 00:00' to stamp the current video time."
+                class="w-full p-3.5 rounded-xl bg-amber-50/40 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 font-sans"
+              ></textarea>
+
+              <div class="flex items-center justify-between gap-2">
+                <span id="noteSaveStatus" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                  Synced locally
+                </span>
+                <div class="flex items-center gap-2">
+                  <button id="clearCurrentNoteBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                    Clear
+                  </button>
+                  <button id="saveNoteManualBtn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+                    Save Note
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: INTERACTIVE QUIZ / FLASHCARD CHECK -->
+            <div id="tabPanelQuiz" class="hidden p-5 space-y-4 overflow-y-auto max-h-[75vh]">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Active Recall Check</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Verify mastery of this lesson's core concepts.</p>
+                </div>
+                <span id="quizScorePill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                  0 / 3 Answered
+                </span>
+              </div>
+
+              <div id="quizQuestionsContainer" class="space-y-4">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl text-xs sm:text-sm font-semibold">
+      <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+      <span id="toastMessage">Action completed</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC: 10,000 DETERMINISTIC VIDEOS + WATCH & READ ENGINE   -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------------------------------------------------
+      // 1. TOPIC DEFINITIONS & CURRICULUM BLUEPRINTS (13 DISCIPLINES)
+      // -----------------------------------------------------------------------
+      const TOPICS = [
+        {
+          id: 'All',
+          label: 'All',
+          icon: 'layout-grid',
+          colors: ['#4f46e5', '#7c3aed'],
+          accent: '#6366f1',
+          educators: ['Notebook Academic Press'],
+          subjects: ['Interdisciplinary Synthesis'],
+          actions: ['Mastering'],
+          contexts: ['Modern Systems'],
+          formula: 'Knowledge = Watch + Read + Active Recall',
+          keywords: ['all', 'study', 'learn']
+        },
+        {
+          id: 'Coding',
+          label: 'Coding',
+          icon: 'code-2',
+          colors: ['#2563eb', '#06b6d4'],
+          accent: '#3b82f6',
+          educators: ['Dr. Marcus Vance', 'Elena Rostova', 'Devon Park', 'ByteCraft Academy', 'Kernel & Cloud Lab'],
+          subjects: [
+            'Distributed Systems & Raft Consensus', 'TypeScript Type-Level Programming', 'Rust Memory Ownership & Lifetimes',
+            'React Concurrent Rendering Engine', 'Database B-Tree Indexing Internals', 'GraphQL & gRPC Microservices',
+            'Dynamic Programming & Graph Algorithms', 'Linux Kernel eBPF Networking', 'WebAssembly High-Performance Compute',
+            'System Design: High-Throughput Queues', 'Compiler Design & AST Optimization', 'Zero-Trust API Authentication'
+          ],
+          actions: ['Architecting', 'Deep Dive into', 'Building from Scratch:', 'Optimizing', 'Production Patterns for', 'Algorithmic Foundations of'],
+          contexts: ['Scale & Low Latency', 'Modern Web Engines', 'Cloud Infrastructure', 'Clean Architecture', 'Real-Time Systems'],
+          formula: 'T(n) = O(n log n)  |  Throughput = Concurrency / Latency',
+          keywords: ['coding', 'programming', 'software', 'code', 'developer', 'javascript', 'python', 'rust', 'system design']
+        },
+        {
+          id: 'Science',
+          label: 'Science',
+          icon: 'flask-conical',
+          colors: ['#0d9488', '#10b981'],
+          accent: '#14b8a6',
+          educators: ['Prof. Hannah Abbott', 'Cosmos & Earth Lab', 'Dr. Julian Mercer', 'Sagan Empirical Institute'],
+          subjects: [
+            'CRISPR Gene-Editing & Bioethics', 'Paleoclimate Ice Core Isotopes', 'Deep Ocean Hydrothermal Ecosystems',
+            'Exoplanet Atmospheric Spectroscopy', 'Scientific Method & Bayesian Falsification', 'Plate Tectonics & Mantle Convection',
+            'Materials Science: Aerogels & Metamaterials', 'Circadian Neurobiology & Sleep Architecture', 'Renewable Grid Storage Chemistry',
+            'Epidemiological Modeling & R0 Dynamics', 'Quantum Sensing in Earth Observation', 'Astrobiology & Extremophile Chemistry'
+          ],
+          actions: ['Empirical Guide to', 'Frontiers of', 'How Scientists Measure', 'Visualizing', 'Case Studies in', 'The Mechanism of'],
+          contexts: ['21st Century Research', 'Peer-Reviewed Evidence', 'Planetary Systems', 'Laboratory Practice'],
+          formula: 'P(H|E) = [P(E|H) · P(H)] / P(E)',
+          keywords: ['science', 'research', 'experiment', 'empirical', 'nature', 'earth', 'climate']
+        },
+        {
+          id: 'Biology',
+          label: 'Biology',
+          icon: 'dna',
+          colors: ['#16a34a', '#84cc16'],
+          accent: '#22c55e',
+          educators: ['Dr. Mei-Ling Zhou', 'BioSphere Lectures', 'Prof. Samuel Okafor', 'Cellular Dynamics Lab'],
+          subjects: [
+            'Mitochondrial ATP Synthase Rotary Motor', 'mRNA Translation & Ribosome Structure', 'Synaptic Plasticity & Long-Term Potentiation',
+            'Adaptive Immunity: T-Cell & B-Cell Repertoire', 'Epigenetic Chromatin Remodeling', 'Protein Folding & AlphaFold Structural Biology',
+            'Photosystem II & Electron Transport Chain', 'Gut Microbiome & Enteric Nervous Axis', 'Stem Cell Differentiation Pathways',
+            'Evolutionary Game Theory & Speciation', 'Cellular Autophagy & Longevity Pathways', 'Neurotransmitter Receptor Signaling'
+          ],
+          actions: ['Molecular Walkthrough of', 'Cellular Mechanics of', 'Atlas of', 'Pathways in', 'Decoding', 'Systems Biology of'],
+          contexts: ['Human Physiology', 'Molecular Life', 'Evolutionary Time', 'Clinical Genomics'],
+          formula: 'C6H12O6 + 6O2 → 6CO2 + 6H2O + ~32 ATP',
+          keywords: ['biology', 'cell', 'dna', 'genetics', 'brain', 'neuroscience', 'evolution', 'anatomy']
+        },
+        {
+          id: 'AI',
+          label: 'AI',
+          icon: 'brain-circuit',
+          colors: ['#7c3aed', '#ec4899'],
+          accent: '#8b5cf6',
+          educators: ['Dr. Aris Thorne', 'Neural Frontier Lab', 'Priya Nair', 'Alignment & Compute Studio'],
+          subjects: [
+            'Transformer Self-Attention & KV-Cache', 'Reinforcement Learning from Human Feedback', 'Diffusion Models & Score Matching',
+            'Retrieval-Augmented Generation (RAG) Pipelines', 'Mixture-of-Experts (MoE) Sparse Routing', 'Backpropagation & Gradient Descent Geometry',
+            'Mechanistic Interpretability of Neural Circuits', 'Vector Embeddings & HNSW Approximate Search', 'Multimodal Vision-Language Alignment',
+            'LoRA & Quantized Low-Rank Fine-Tuning', 'Autonomous Agent Planning & Tool Use', 'Scaling Laws & Compute-Optimal Training'
+          ],
+          actions: ['Mathematics of', 'From Paper to Code:', 'Training & Scaling', 'Inside the Architecture of', 'Evaluating', 'Practical Engineering for'],
+          contexts: ['Large Foundation Models', 'Edge Inference', 'AI Safety & Reasoning', 'Modern Deep Learning'],
+          formula: 'Attention(Q, K, V) = softmax(Q·Kᵀ / √d_k) · V',
+          keywords: ['ai', 'artificial intelligence', 'machine learning', 'deep learning', 'llm', 'neural', 'gpt', 'transformers']
+        },
+        {
+          id: 'Books',
+          label: 'Books',
+          icon: 'book-open-check',
+          colors: ['#d97706', '#f59e0b'],
+          accent: '#f59e0b',
+          educators: ['Clara Sterling', 'The Margin Notes Club', 'Prof. Arthur Pendelton', 'Canon & Synthesis'],
+          subjects: [
+            'Thinking, Fast and Slow — Dual Process Theory', 'The Structure of Scientific Revolutions', 'Meditations — Stoic Cognitive Resilience',
+            'The Innovator’s Dilemma — Disruptive Tech', 'Sapiens — Cognitive & Agricultural Shifts', 'Gödel, Escher, Bach — Strange Loops',
+            'The Wealth of Nations — Division of Labor', 'Atomic Habits — Identity & Feedback Loops', 'Zero to One — Contrarian Value Creation',
+            'The Selfish Gene — Gene-Centered Evolution', 'Antifragile — Convexity Under Disorder', 'The Art of Learning — Meta-Cognition'
+          ],
+          actions: ['Complete Chapter Synthesis:', 'Key Mental Models from', 'Deep Literary Analysis:', 'How to Apply', 'Critical Reading of', 'Visual Summary:'],
+          contexts: ['Essential Non-Fiction', 'Timeless Philosophy', 'Decision Making', 'Intellectual History'],
+          formula: 'Retention = (Active Reading × Spaced Synthesis) / Passive Skimming',
+          keywords: ['books', 'book', 'reading', 'literature', 'summary', 'philosophy', 'nonfiction', 'author']
+        },
+        {
+          id: 'Physics',
+          label: 'Physics',
+          icon: 'atom',
+          colors: ['#4f46e5', '#3b82f6'],
+          accent: '#6366f1',
+          educators: ['Prof. Henrik Lindqvist', 'Feynman Path Studio', 'Dr. Nadia Koury', 'Relativity & Quanta'],
+          subjects: [
+            'General Relativity & Spacetime Curvature', 'Quantum Entanglement & Bell Inequalities', 'Maxwell’s Equations & Electromagnetic Waves',
+            'Lagrangian & Hamiltonian Mechanics', 'Thermodynamics: Entropy & Carnot Efficiency', 'Semiconductor Band Gap & Solid-State Physics',
+            'Fluid Dynamics & Navier-Stokes Turbulence', 'Schrödinger Wave Equation & Tunneling', 'Special Relativity & Lorentz Transformations',
+            'Nuclear Fusion & Plasma Confinement', 'Optics, Diffraction & Interferometry', 'Standard Model & Gauge Symmetries'
+          ],
+          actions: ['Deriving', 'Intuitive Guide to', 'Problem Solving in', 'Thought Experiments in', 'Field Equations of', 'Visualizing'],
+          contexts: ['Classical to Quantum', 'Theoretical Foundations', 'Astrophysics & Cosmology', 'Experimental Lab'],
+          formula: 'iℏ (∂Ψ/∂t) = [ -ℏ²/(2m) ∇² + V(r,t) ] Ψ',
+          keywords: ['physics', 'quantum', 'relativity', 'mechanics', 'energy', 'gravity', 'thermodynamics', 'optics']
+        },
+        {
+          id: 'Chemistry',
+          label: 'Chemistry',
+          icon: 'test-tubes',
+          colors: ['#059669', '#0d9488'],
+          accent: '#10b981',
+          educators: ['Dr. Clara Mendoza', 'Orbital & Bond Lab', 'Prof. Kenji Takahashi', 'Molecular Synthesis'],
+          subjects: [
+            'Organic Reaction Mechanisms & SN1/SN2 Pathways', 'Molecular Orbital Theory & Hybridization', 'Electrochemistry & Lithium-Ion Cell Kinetics',
+            'Chemical Equilibrium & Le Chatelier’s Principle', 'Thermochemistry: Enthalpy & Gibbs Free Energy', 'Transition Metal Catalysis & Coordination',
+            'NMR & Mass Spectrometry Structure Elucidation', 'Acid-Base Buffer Systems & Titration Curves', 'Polymer Chemistry & Biodegradable Materials',
+            'Reaction Kinetics & Arrhenius Activation Energy', 'Stereochemistry & Chiral Drug Synthesis', 'Green Chemistry & Catalytic Carbon Capture'
+          ],
+          actions: ['Reaction Mastery:', 'Visualizing', 'Lab Calculations for', 'Molecular Guide to', 'Kinetics & Mechanism of', 'Principles of'],
+          contexts: ['Organic & Physical Chem', 'Molecular Engineering', 'Analytical Lab', 'Clean Energy Materials'],
+          formula: 'ΔG = ΔH - TΔS   |   k = A · e^(-Ea / RT)',
+          keywords: ['chemistry', 'camestry', 'chem', 'molecules', 'organic', 'reactions', 'atoms', 'periodic', 'lab']
+        },
+        {
+          id: 'Math',
+          label: 'Math',
+          icon: 'sigma',
+          colors: ['#e11d48', '#f43f5e'],
+          accent: '#f43f5e',
+          educators: ['Prof. Leonid Morozov', 'Euler’s Notebook', 'Dr. Maya Lin', 'Proof & Intuition'],
+          subjects: [
+            'Linear Algebra: Eigenvalues & SVD Decomposition', 'Multivariable Calculus & Vector Fields', 'Probability Theory & Markov Chain Monte Carlo',
+            'Differential Equations & Dynamical Systems', 'Number Theory & Elliptic Curve Cryptography', 'Real Analysis: Limits, Continuity & Measure',
+            'Convex Optimization & Lagrange Multipliers', 'Fourier Transforms & Signal Spectral Analysis', 'Graph Theory & Combinatorial Optimization',
+            'Bayesian Inference & Stochastic Processes', 'Topology & Manifold Geometry', 'Game Theory & Nash Equilibrium Proofs'
+          ],
+          actions: ['Geometric Intuition for', 'Rigorous Proofs in', 'Applied', 'Visualizing', 'Step-by-Step Mastery of', 'Problem Workshop:'],
+          contexts: ['Pure & Applied Mathematics', 'Data & Engineering', 'Foundational Proofs', 'Quantitative Modeling'],
+          formula: '∫_a^b f\'(x) dx = f(b) - f(a)   |   A·v = λ·v',
+          keywords: ['math', 'mathematics', 'calculus', 'algebra', 'statistics', 'probability', 'geometry', 'proof']
+        },
+        {
+          id: 'Bank',
+          label: 'Bank',
+          icon: 'landmark',
+          colors: ['#0284c7', '#1d4ed8'],
+          accent: '#0ea5e9',
+          educators: ['Victoria Sterling, CFA', 'Central Ledger Institute', 'Marcus Vance-Houghton', 'Modern Banking Lab'],
+          subjects: [
+            'Fractional Reserve Banking & Money Creation', 'Central Bank Balance Sheets & Repo Markets', 'Commercial Credit Underwriting & Risk Ratios',
+            'Basel III Capital Adequacy & Liquidity Coverage', 'SWIFT, ISO 20022 & Real-Time Payment Rails', 'Yield Curve Management & Net Interest Margin',
+            'Investment Banking: M&A Advisory & LBO Models', 'Digital Core Banking & Open Banking APIs', 'Anti-Money Laundering (AML) & Compliance',
+            'Treasury Operations & Foreign Exchange Swaps', 'Mortgage Securitization & MBS Cashflows', 'Retail vs. Institutional Custody Architecture'
+          ],
+          actions: ['Inside Modern', 'How Banks Structure', 'Risk & Operations in', 'Complete Guide to', 'Regulatory Mechanics of', 'Financial Architecture of'],
+          contexts: ['Global Financial System', 'Commercial & Central Banking', 'Institutional Risk', 'Fintech Infrastructure'],
+          formula: 'NIM = (Interest Income - Interest Expense) / Earning Assets',
+          keywords: ['bank', 'banking', 'central bank', 'credit', 'loans', 'interest', 'payments', 'treasury', 'finance']
+        },
+        {
+          id: 'Economy',
+          label: 'Economy',
+          icon: 'globe-2',
+          colors: ['#ea580c', '#d97706'],
+          accent: '#f97316',
+          educators: ['Prof. Thomas Lindholm', 'MacroLens Economics', 'Dr. Amara Mensah', 'Global Trade & Policy'],
+          subjects: [
+            'Monetary Policy, Inflation & Taylor Rule', 'Fiscal Multipliers & Sovereign Debt Dynamics', 'Comparative Advantage & Global Supply Chains',
+            'Labor Markets, Productivity & Automation', 'Currency Exchange Regimes & Balance of Payments', 'Game Theory in Oligopolies & Market Design',
+            'Development Economics & Institutional Growth', 'Behavioral Economics & Market Anomalies', 'Energy Transition & Carbon Pricing Mechanisms',
+            'Credit Cycles & Systemic Financial Crises', 'GDP Accounting vs. Welfare Metrics', 'Industrial Policy & Semiconductor Trade'
+          ],
+          actions: ['Macro Analysis of', 'Understanding', 'Historical & Modern', 'Policy Trade-offs in', 'Data-Driven Guide to', 'Structural Forces in'],
+          contexts: ['Global Macroeconomics', 'Public Policy', 'Emerging & Developed Markets', 'Economic History'],
+          formula: 'Y = C + I + G + (X - M)   |   M · V = P · Q',
+          keywords: ['economy', 'economics', 'macroeconomics', 'inflation', 'gdp', 'trade', 'policy', 'markets']
+        },
+        {
+          id: 'Money',
+          label: 'Money',
+          icon: 'wallet',
+          colors: ['#15803d', '#059669'],
+          accent: '#16a34a',
+          educators: ['Nolan Brooks, CFP', 'Compound Capital', 'Sophia Al-Mansoor', 'Wealth & Stewardship'],
+          subjects: [
+            'Compounding Mathematics & Time Value of Money', 'Asset Allocation & Modern Portfolio Theory', 'Discounted Cash Flow (DCF) Equity Valuation',
+            'Index Funds, Expense Ratios & Tax Efficiency', 'Fixed Income: Bond Duration & Convexity', 'Emergency Liquidity & Personal Balance Sheets',
+            'Behavioral Biases in Long-Term Investing', 'Real Estate Cash-on-Cash & Cap Rate Analysis', 'Retirement Withdrawal Rates & Sequence Risk',
+            'Inflation Hedging & Purchasing Power Parity', 'Option Greeks & Asymmetric Risk Management', 'Financial Independence & Cashflow Engineering'
+          ],
+          actions: ['Building Wealth with', 'Practical Blueprint for', 'Quantitative Guide to', 'Mastering', 'Avoiding Mistakes in', 'Principles of'],
+          contexts: ['Personal Finance & Investing', 'Capital Preservation', 'Long-Term Compounding', 'Financial Literacy'],
+          formula: 'FV = PV · (1 + r/n)^(n·t)   |   Real Return ≈ Nominal - Inflation',
+          keywords: ['money', 'investing', 'wealth', 'personal finance', 'stocks', 'compound', 'saving', 'portfolio']
+        },
+        {
+          id: 'Business',
+          label: 'Business',
+          icon: 'briefcase',
+          colors: ['#334155', '#0f172a'],
+          accent: '#475569',
+          educators: ['David Chen, MBA', 'Operator’s Playbook', 'Rachel Goldstein', 'Strategy & Unit Economics'],
+          subjects: [
+            'Unit Economics: CAC, LTV & Payback Period', 'Competitive Moats & Network Effects', 'B2B Enterprise Sales & Pricing Strategy',
+            'Financial Statements: P&L, Balance Sheet & Cashflow', 'Lean Operations & Supply Chain Resilience', 'Product-Market Fit & Customer Discovery',
+            'Capital Allocation & Return on Invested Capital', 'Negotiation Frameworks & Term Sheet Mechanics', 'Organizational Design & High-Trust Teams',
+            'SaaS Metrics: Net Dollar Retention & Rule of 40', 'Go-To-Market Distribution Channels', 'Turnaround Strategy & Working Capital'
+          ],
+          actions: ['Operator’s Guide to', 'Scaling', 'Case Breakdown:', 'Financial Mastery of', 'Strategic Playbook for', 'Executing'],
+          contexts: ['Startups & Enterprises', 'Profitable Growth', 'Executive Leadership', 'Operational Excellence'],
+          formula: 'LTV / CAC > 3.0   |   ROIC = NOPAT / Invested Capital',
+          keywords: ['business', 'startup', 'strategy', 'management', 'sales', 'entrepreneurship', 'operations', 'revenue']
+        },
+        {
+          id: 'Brand',
+          label: 'Brand',
+          icon: 'award',
+          colors: ['#9333ea', '#c026d3'],
+          accent: '#a855f7',
+          educators: ['Camille Laurent', 'Identity & Narrative Lab', 'Julian Mercer-Kerr', 'Design & Positioning'],
+          subjects: [
+            'Category Design & Strategic Brand Positioning', 'Visual Identity Systems, Typography & Grids', 'Brand Storytelling & Archetypal Psychology',
+            'Pricing Power Through Perceived Brand Equity', 'Community-Led Growth & Cultural Resonance', 'Verbal Identity, Naming & Tagline Architecture',
+            'Luxury vs. Mass-Market Brand Semiotics', 'Rebranding Without Losing Customer Trust', 'Customer Experience Touchpoint Choreography',
+            'Brand Equity Measurement & Mental Availability', 'Creator Economy & Founder-Led Branding', 'Packaging Design & Shelf Differentiation'
+          ],
+          actions: ['Designing', 'Strategic Positioning:', 'Anatomy of Iconic', 'Building Trust via', 'Creative Direction for', 'The Psychology of'],
+          contexts: ['Modern Consumer & B2B', 'Design Systems', 'Cultural Relevance', 'Long-Term Equity'],
+          formula: 'Brand Equity = Mental Availability × Physical Availability × Trust',
+          keywords: ['brand', 'branding', 'marketing', 'design', 'identity', 'positioning', 'storytelling', 'logo']
+        }
+      ];
+
+      const SPECIFIC_TOPICS = TOPICS.filter(t => t.id !== 'All');
+      const DIFFICULTIES = ['Beginner', 'Intermediate', 'Advanced'];
+      const TOTAL_VIDEOS = 10000;
+      const PAGE_SIZE = 24;
+
+      // -----------------------------------------------------------------------
+      // 2. DETERMINISTIC PRNG & 10,000 VIDEO CATALOG GENERATOR
+      // -----------------------------------------------------------------------
+      function mulberry32(seed) {
+        return function () {
+          let t = (seed += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // Generate lightweight metadata array for all 10,000 videos in < 35ms
+      const VIDEO_CATALOG = new Array(TOTAL_VIDEOS);
+
+      (function buildCatalog() {
+        for (let i = 0; i < TOTAL_VIDEOS; i++) {
+          const rng = mulberry32(i * 7919 + 104729);
+          const topic = SPECIFIC_TOPICS[i % SPECIFIC_TOPICS.length];
+          const difficulty = DIFFICULTIES[i % DIFFICULTIES.length];
+
+          const action = topic.actions[Math.floor(rng() * topic.actions.length)];
+          const subject = topic.subjects[Math.floor(rng() * topic.subjects.length)];
+          const context = topic.contexts[Math.floor(rng() * topic.contexts.length)];
+          const educator = topic.educators[Math.floor(rng() * topic.educators.length)];
+
+          const seriesNum = Math.floor(i / SPECIFIC_TOPICS.length) + 1;
+          const titlePattern = i % 3;
+          let title = '';
+          if (titlePattern === 0) {
+            title = `${action} ${subject} (${context})`;
+          } else if (titlePattern === 1) {
+            title = `${subject}: ${action} ${context}`;
+          } else {
+            title = `${action} ${subject} — Lecture #${seriesNum}`;
+          }
+
+          const durationSec = Math.floor(420 + rng() * 3180); // 7 min to 60 min
+          const views = Math.floor(1800 + Math.pow(rng(), 2.2) * 1450000);
+          const daysAgo = Math.floor(1 + rng() * 720);
+          const likes = Math.floor(views * (0.045 + rng() * 0.04));
+
+          VIDEO_CATALOG[i] = {
+            id: i + 1,
+            topicId: topic.id,
+            title,
+            educator,
+            difficulty,
+            durationSec,
+            views,
+            daysAgo,
+            likes,
+            seriesNum,
+            seed: i * 31 + 17,
+            // Precomputed lowercase search string for instant filtering across 10,000 items
+            searchBlob: `${title} ${topic.id} ${topic.keywords.join(' ')} ${educator} ${difficulty}`.toLowerCase()
+          };
+        }
+      })();
+
+      // -----------------------------------------------------------------------
+      // 3. FORMATTING & SVG THUMBNAIL GENERATOR
+      // -----------------------------------------------------------------------
+      function formatDuration(sec) {
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+        if (h > 0) {
+          return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function formatViews(v) {
+        if (v >= 1000000) return (v / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+        if (v >= 1000) return (v / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+        return String(v);
+      }
+
+      function formatDaysAgo(days) {
+        if (days < 7) return `${days}d ago`;
+        if (days < 30) return `${Math.floor(days / 7)}w ago`;
+        if (days < 365) return `${Math.floor(days / 30)}mo ago`;
+        return `${Math.floor(days / 365)}y ago`;
+      }
+
+      function getTopicConfig(topicId) {
+        return TOPICS.find(t => t.id === topicId) || TOPICS[1];
+      }
+
+      // Generates a crisp, bespoke SVG educational diagram thumbnail per video
+      function createThumbnailSVG(video) {
+        const topic = getTopicConfig(video.topicId);
+        const [c1, c2] = topic.colors;
+        const rng = mulberry32(video.seed);
+        const patternType = video.id % 4;
+        const angle = Math.floor(rng() * 360);
+
+        let motif = '';
+        if (patternType === 0) {
+          // Geometric Orbit / Node Graph
+          const cx = 230 + Math.floor(rng() * 40);
+          const cy = 85 + Math.floor(rng() * 20);
+          motif = `
+            <circle cx="${cx}" cy="${cy}" r="52" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="${cx}" cy="${cy}" r="30" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+            <circle cx="${cx + 46}" cy="${cy - 22}" r="6" fill="#ffffff"/>
+            <circle cx="${cx - 42}" cy="${cy + 28}" r="5" fill="#fde047"/>
+            <line x1="${cx}" y1="${cy}" x2="${cx + 46}" y2="${cy - 22}" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+          `;
+        } else if (patternType === 1) {
+          // Wave / Sine & Data Bars
+          motif = `
+            <path d="M 175 115 Q 205 55, 235 95 T 295 75" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+            <path d="M 175 130 Q 210 85, 240 115 T 295 95" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+            <rect x="190" y="125" width="10" height="24" rx="3" fill="rgba(255,255,255,0.35)"/>
+            <rect x="208" y="110" width="10" height="39" rx="3" fill="rgba(255,255,255,0.55)"/>
+            <rect x="226" y="96" width="10" height="53" rx="3" fill="#ffffff"/>
+            <rect x="244" y="104" width="10" height="45" rx="3" fill="rgba(255,255,255,0.45)"/>
+          `;
+        } else if (patternType === 2) {
+          // Hexagonal Molecular / Structural Grid
+          motif = `
+            <polygon points="245,45 275,62 275,97 245,114 215,97 215,62" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+            <polygon points="275,97 305,114 305,149 275,166 245,149 245,114" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <circle cx="245" cy="80" r="8" fill="#ffffff"/>
+          `;
+        } else {
+          // Matrix / Code & Formula Card
+          motif = `
+            <rect x="180" y="42" width="122" height="86" rx="10" fill="rgba(15,23,42,0.45)" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+            <circle cx="192" cy="54" r="3" fill="#f87171"/>
+            <circle cx="202" cy="54" r="3" fill="#fbbf24"/>
+            <circle cx="212" cy="54" r="3" fill="#34d399"/>
+            <rect x="192" y="68" width="68" height="5" rx="2.5" fill="rgba(255,255,255,0.75)"/>
+            <rect x="192" y="80" width="94" height="5" rx="2.5" fill="rgba(255,255,255,0.4)"/>
+            <rect x="192" y="92" width="54" height="5" rx="2.5" fill="#fde047"/>
+            <rect x="192" y="104" width="80" height="5" rx="2.5" fill="rgba(255,255,255,0.35)"/>
+          `;
+        }
+
+        const shortFormula = topic.formula.split('|')[0].trim().slice(0, 28);
+
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="grad-${video.id}" x1="0%" y1="0%" x2="100%" y2="100%" gradientTransform="rotate(${angle % 45})">
+                <stop offset="0%" stop-color="${c1}" />
+                <stop offset="100%" stop-color="${c2}" />
+              </linearGradient>
+            </defs>
+            <rect width="320" height="180" fill="url(#grad-${video.id})" />
+            <circle cx="30" cy="165" r="95" fill="rgba(255,255,255,0.06)" />
+            ${motif}
+            <!-- Topic Badge inside SVG -->
+            <rect x="14" y="14" width="${topic.label.length * 8 + 22}" height="22" rx="6" fill="rgba(15,23,42,0.55)" />
+            <text x="25" y="28" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">${topic.label.toUpperCase()}</text>
+            <!-- Lesson Number -->
+            <text x="14" y="138" fill="rgba(255,255,255,0.85)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">MODULE #${String(video.id).padStart(5, '0')}</text>
+            <!-- Mini Formula Strip -->
+            <text x="14" y="156" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" opacity="0.95">${escapeHtml(shortFormula)}</text>
+          </svg>
+        `;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // -----------------------------------------------------------------------
+      // 4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+      // -----------------------------------------------------------------------
+      const STORAGE_KEYS = {
+        NOTES: 'notebook_app_notes_v1',
+        SAVED: 'notebook_app_saved_v1',
+        LIKED: 'notebook_app_liked_v1',
+        SUBS: 'notebook_app_subs_v1',
+        THEME: 'notebook_app_theme_v1'
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          // Ignore quota errors gracefully
+        }
+      }
+
+      const state = {
+        selectedTopic: 'All',
+        selectedDifficulty: 'All',
+        searchQuery: '',
+        sortBy: 'featured',
+        activeView: 'explore', // 'explore' | 'saved' | 'notebooks'
+        renderedCount: PAGE_SIZE,
+        filteredVideos: VIDEO_CATALOG,
+        // Persistent user sets/maps
+        notesMap: loadJSON(STORAGE_KEYS.NOTES, {}),
+        savedIds: new Set(loadJSON(STORAGE_KEYS.SAVED, [])),
+        likedIds: new Set(loadJSON(STORAGE_KEYS.LIKED, [])),
+        subscribedChannels: new Set(loadJSON(STORAGE_KEYS.SUBS, [])),
+        // Active Watch & Read Modal state
+        activeVideo: null,
+        isPlaying: false,
+        currentTimeSec: 0,
+        playbackSpeed: 1,
+        playerInterval: null,
+        activeCompanionTab: 'read',
+        quizAnswers: {}
+      };
+
+      // -----------------------------------------------------------------------
+      // 5. DOM REFERENCES
+      // -----------------------------------------------------------------------
+      const els = {
+        categoryPillBar: document.getElementById('categoryPillBar'),
+        sidebarTopicList: document.getElementById('sidebarTopicList'),
+        videoGrid: document.getElementById('videoGrid'),
+        liveCountBadge: document.getElementById('liveCountBadge'),
+        catalogHeading: document.getElementById('catalogHeading'),
+        emptyState: document.getElementById('emptyState'),
+        paginationFooter: document.getElementById('paginationFooter'),
+        paginationProgressText: document.getElementById('paginationProgressText'),
+        loadMoreBtn: document.getElementById('loadMoreBtn'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        searchSubmitBtn: document.getElementById('searchSubmitBtn'),
+        sortSelect: document.getElementById('sortSelect'),
+        randomLessonBtn: document.getElementById('randomLessonBtn'),
+        resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+        scrollToTopBtn: document.getElementById('scrollToTopBtn'),
+        darkModeToggle: document.getElementById('darkModeToggle'),
+        sidebarToggleBtn: document.getElementById('sidebarToggleBtn'),
+        appSidebar: document.getElementById('appSidebar'),
+        sidebarBackdrop: document.getElementById('sidebarBackdrop'),
+        savedNotesBadge: document.getElementById('savedNotesBadge'),
+        sidebarSavedCount: document.getElementById('sidebarSavedCount'),
+        sidebarNotesCount: document.getElementById('sidebarNotesCount'),
+        catalogView: document.getElementById('catalogView'),
+        notebooksView: document.getElementById('notebooksView'),
+        allSavedNotesContainer: document.getElementById('allSavedNotesContainer'),
+        // Modal
+        watchReadModal: document.getElementById('watchReadModal'),
+        closeWatchModalBtn: document.getElementById('closeWatchModalBtn'),
+        closeWatchModalXBtn: document.getElementById('closeWatchModalXBtn'),
+        modalTopicPill: document.getElementById('modalTopicPill'),
+        modalHeaderTitle: document.getElementById('modalHeaderTitle'),
+        playerVisualStage: document.getElementById('playerVisualStage'),
+        playerChapterBadge: document.getElementById('playerChapterBadge'),
+        playerQualityBadge: document.getElementById('playerQualityBadge'),
+        slideHeading: document.getElementById('slideHeading'),
+        slideBody: document.getElementById('slideBody'),
+        slideFormulaBox: document.getElementById('slideFormulaBox'),
+        playerSubtitleText: document.getElementById('playerSubtitleText'),
+        centerPlayOverlay: document.getElementById('centerPlayOverlay'),
+        chapterMarkersBar: document.getElementById('chapterMarkersBar'),
+        videoScrubber: document.getElementById('videoScrubber'),
+        playPauseBtn: document.getElementById('playPauseBtn'),
+        rewindBtn: document.getElementById('rewindBtn'),
+        forwardBtn: document.getElementById('forwardBtn'),
+        timeDisplay: document.getElementById('timeDisplay'),
+        playbackSpeedSelect: document.getElementById('playbackSpeedSelect'),
+        qualitySelect: document.getElementById('qualitySelect'),
+        quickTimestampNoteBtn: document.getElementById('quickTimestampNoteBtn'),
+        detailTopicBadge: document.getElementById('detailTopicBadge'),
+        detailDifficultyBadge: document.getElementById('detailDifficultyBadge'),
+        detailVideoIdBadge: document.getElementById('detailVideoIdBadge'),
+        detailTitle: document.getElementById('detailTitle'),
+        detailChannelAvatar: document.getElementById('detailChannelAvatar'),
+        detailChannelName: document.getElementById('detailChannelName'),
+        detailMetaStats: document.getElementById('detailMetaStats'),
+        subscribeBtn: document.getElementById('subscribeBtn'),
+        likeVideoBtn: document.getElementById('likeVideoBtn'),
+        likeCountLabel: document.getElementById('likeCountLabel'),
+        bookmarkVideoBtn: document.getElementById('bookmarkVideoBtn'),
+        bookmarkBtnLabel: document.getElementById('bookmarkBtnLabel'),
+        copyOutlineBtn: document.getElementById('copyOutlineBtn'),
+        relatedVideosList: document.getElementById('relatedVideosList'),
+        // Companion Tabs
+        tabPanelRead: document.getElementById('tabPanelRead'),
+        tabPanelNotebook: document.getElementById('tabPanelNotebook'),
+        tabPanelQuiz: document.getElementById('tabPanelQuiz'),
+        readSummaryText: document.getElementById('readSummaryText'),
+        readFormulaBlock: document.getElementById('readFormulaBlock'),
+        readKeyPointsList: document.getElementById('readKeyPointsList'),
+        readCaseStudyText: document.getElementById('readCaseStudyText'),
+        downloadStudySheetBtn: document.getElementById('downloadStudySheetBtn'),
+        lessonNoteTextarea: document.getElementById('lessonNoteTextarea'),
+        insertTimestampBtn: document.getElementById('insertTimestampBtn'),
+        insertTimestampLabel: document.getElementById('insertTimestampLabel'),
+        noteSaveStatus: document.getElementById('noteSaveStatus'),
+        clearCurrentNoteBtn: document.getElementById('clearCurrentNoteBtn'),
+        saveNoteManualBtn: document.getElementById('saveNoteManualBtn'),
+        quizScorePill: document.getElementById('quizScorePill'),
+        quizQuestionsContainer: document.getElementById('quizQuestionsContainer'),
+        toastNotification: document.getElementById('toastNotification'),
+        toastMessage: document.getElementById('toastMessage')
+      };
+
+      // -----------------------------------------------------------------------
+      // 6. TOAST HELPER & CLIPBOARD HELPER
+      // -----------------------------------------------------------------------
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toastMessage.textContent = msg;
+        els.toastNotification.classList.remove('translate-y-20', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toastNotification.classList.add('translate-y-20', 'opacity-0');
+        }, 2600);
+      }
+
+      function copyTextSafe(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied study outline to clipboard!');
+        } catch (err) {
+          showToast('Unable to copy automatically.');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      // -----------------------------------------------------------------------
+      // 7. THEME & SIDEBAR NAVIGATION
+      // -----------------------------------------------------------------------
+      function initTheme() {
+        const savedTheme = loadJSON(STORAGE_KEYS.THEME, null);
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      }
+
+      els.darkModeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        saveJSON(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+      });
+
+      function toggleMobileSidebar(forceClose = false) {
+        const isClosed = els.appSidebar.classList.contains('-translate-x-full');
+        if (forceClose || !isClosed) {
+          els.appSidebar.classList.add('-translate-x-full');
+          els.sidebarBackdrop.classList.add('hidden');
+        } else {
+          els.appSidebar.classList.remove('-translate-x-full');
+          els.sidebarBackdrop.classList.remove('hidden');
+        }
+      }
+
+      els.sidebarToggleBtn.addEventListener('click', () => toggleMobileSidebar(false));
+      els.sidebarBackdrop.addEventListener('click', () => toggleMobileSidebar(true));
+
+      function updateUserCounters() {
+        const noteCount = Object.values(state.notesMap).filter(n => n && n.text && n.text.trim().length > 0).length;
+        const savedCount = state.savedIds.size;
+        els.savedNotesBadge.textContent = noteCount;
+        els.sidebarNotesCount.textContent = noteCount;
+        els.sidebarSavedCount.textContent = savedCount;
+      }
+
+      // -----------------------------------------------------------------------
+      // 8. RENDER TOPIC PILLS & SIDEBAR DISCIPLINES
+      // -----------------------------------------------------------------------
+      function renderTopicNavigation() {
+        // Top horizontal pill bar
+        els.categoryPillBar.innerHTML = TOPICS.map(t => {
+          const active = state.selectedTopic === t.id && state.activeView === 'explore';
+          return `
+            <button
+              data-topic="${t.id}"
+              class="topic-pill-btn shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition ${
+                active
+                  ? 'bg-slate-900 dark:bg-indigo-600 text-white shadow-sm'
+                  : 'bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+              }"
+            >
+              <i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>
+              <span>${t.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        // Left sidebar 13 disciplines list
+        els.sidebarTopicList.innerHTML = SPECIFIC_TOPICS.map(t => {
+          const active = state.selectedTopic === t.id && state.activeView === 'explore';
+          const topicCount = Math.floor(TOTAL_VIDEOS / SPECIFIC_TOPICS.length) + (SPECIFIC_TOPICS.indexOf(t) < TOTAL_VIDEOS % SPECIFIC_TOPICS.length ? 1 : 0);
+          return `
+            <button
+              data-topic="${t.id}"
+              class="sidebar-topic-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition ${
+                active
+                  ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 font-bold'
+                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }"
+            >
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+                <span>${t.label}</span>
+              </span>
+              <span class="text-[11px] text-slate-400">${topicCount}</span>
+            </button>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+
+        document.querySelectorAll('.topic-pill-btn, .sidebar-topic-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedTopic = btn.dataset.topic;
+            switchView('explore');
+            applyFiltersAndRender();
+            toggleMobileSidebar(true);
+          });
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 9. FILTERING, SORTING & GRID RENDERING (10,000 VIDEOS)
+      // -----------------------------------------------------------------------
+      function applyFiltersAndRender() {
+        const q = state.searchQuery.trim().toLowerCase();
+        const topic = state.selectedTopic;
+        const diff = state.selectedDifficulty;
+        const view = state.activeView;
+
+        let list = VIDEO_CATALOG;
+
+        if (view === 'saved') {
+          list = list.filter(v => state.savedIds.has(v.id));
+        }
+
+        if (topic !== 'All') {
+          list = list.filter(v => v.topicId === topic);
+        }
+
+        if (diff !== 'All') {
+          list = list.filter(v => v.difficulty === diff);
+        }
+
+        if (q.length > 0) {
+          const terms = q.split(/\s+/);
+          list = list.filter(v => terms.every(term => v.searchBlob.includes(term)));
+        }
+
+        // Sorting
+        if (state.sortBy !== 'featured') {
+          list = [...list];
+          if (state.sortBy === 'views') {
+            list.sort((a, b) => b.views - a.views);
+          } else if (state.sortBy === 'newest') {
+            list.sort((a, b) => a.daysAgo - b.daysAgo);
+          } else if (state.sortBy === 'duration_asc') {
+            list.sort((a, b) => a.durationSec - b.durationSec);
+          } else if (state.sortBy === 'duration_desc') {
+            list.sort((a, b) => b.durationSec - a.durationSec);
+          }
+        }
+
+        state.filteredVideos = list;
+        state.renderedCount = PAGE_SIZE;
+
+        // Update Heading & Live Count Badge
+        const totalFound = list.length;
+        if (view === 'saved') {
+          els.catalogHeading.textContent = 'Saved Study List';
+        } else if (topic === 'All') {
+          els.catalogHeading.textContent = q ? `Search Results for "${state.searchQuery}"` : 'All Study Lectures & Readings';
+        } else {
+          els.catalogHeading.textContent = `${topic} — Watch & Read Curriculum`;
+        }
+
+        els.liveCountBadge.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+          Showing ${totalFound.toLocaleString()} study video${totalFound === 1 ? '' : 's'}
+        `;
+
+        renderTopicNavigation();
+        renderVideoCards(false);
+      }
+
+      function getDifficultyPillClasses(diff) {
+        if (diff === 'Beginner') return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/20';
+        if (diff === 'Intermediate') return 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/20';
+        return 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/20';
+      }
+
+      function renderVideoCards(append = false) {
+        const list = state.filteredVideos;
+        const total = list.length;
+
+        if (total === 0) {
+          els.videoGrid.innerHTML = '';
+          els.emptyState.classList.remove('hidden');
+          els.paginationFooter.classList.add('hidden');
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+        els.paginationFooter.classList.remove('hidden');
+
+        const start = append ? Math.max(0, state.renderedCount - PAGE_SIZE) : 0;
+        const end = Math.min(state.renderedCount, total);
+        const slice = list.slice(start, end);
+
+        const html = slice.map(video => {
+          const isSaved = state.savedIds.has(video.id);
+          const hasNote = Boolean(state.notesMap[video.id]?.text?.trim());
+          const initials = video.educator.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+          const topicCfg = getTopicConfig(video.topicId);
+
+          return `
+            <article
+              data-video-id="${video.id}"
+              class="video-card group cursor-pointer flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-200 overflow-hidden"
+            >
+              <!-- Bespoke SVG Thumbnail -->
+              <div class="relative aspect-video w-full overflow-hidden bg-slate-800">
+                ${createThumbnailSVG(video)}
+                <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-slate-950/85 text-white font-mono text-[11px] font-bold">
+                  ${formatDuration(video.durationSec)}
+                </span>
+                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-white/90 dark:bg-slate-900/90 text-slate-900 dark:text-white text-[10px] font-bold shadow-sm">
+                  Watch + Read
+                </span>
+                ${hasNote ? `
+                  <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-extrabold flex items-center gap-1 shadow">
+                    Notes Saved
+                  </span>
+                ` : ''}
+                <!-- Hover Play Indicator -->
+                <div class="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <div class="w-11 h-11 rounded-full bg-white/95 text-indigo-600 flex items-center justify-center shadow-lg transform scale-90 group-hover:scale-100 transition-transform">
+                    <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-[11px] font-bold" style="color: ${topicCfg.accent}">${video.topicId}</span>
+                    <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${getDifficultyPillClasses(video.difficulty)}">
+                      ${video.difficulty}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                    ${escapeHtml(video.title)}
+                  </h3>
+                </div>
+
+                <!-- Educator & Metadata Footer -->
+                <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-7 h-7 rounded-full text-white text-[10px] font-bold flex items-center justify-center shrink-0" style="background: ${topicCfg.colors[0]}">
+                      ${initials}
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate">${escapeHtml(video.educator)}</p>
+                      <p class="text-[11px] text-slate-400">${formatViews(video.views)} views • ${formatDaysAgo(video.daysAgo)}</p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-bookmark-card="${video.id}"
+                    title="${isSaved ? 'Remove from Study List' : 'Save to Study List'}"
+                    class="card-bookmark-btn p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0 ${isSaved ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}"
+                  >
+                    <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        if (append) {
+          els.videoGrid.insertAdjacentHTML('beforeend', html);
+        } else {
+          els.videoGrid.innerHTML = html;
+        }
+
+        lucide.createIcons();
+
+        // Update pagination footer
+        els.paginationProgressText.textContent = `Showing ${end.toLocaleString()} of ${total.toLocaleString()} study videos`;
+        if (end >= total) {
+          els.loadMoreBtn.classList.add('hidden');
+        } else {
+          els.loadMoreBtn.classList.remove('hidden');
+          const nextBatch = Math.min(PAGE_SIZE, total - end);
+          els.loadMoreBtn.textContent = `Load ${nextBatch} More Lessons`;
+        }
+      }
+
+      // Event delegation for Video Grid clicks
+      els.videoGrid.addEventListener('click', (e) => {
+        const bookmarkBtn = e.target.closest('.card-bookmark-btn');
+        if (bookmarkBtn) {
+          e.stopPropagation();
+          const vidId = Number(bookmarkBtn.dataset.bookmarkCard);
+          toggleBookmark(vidId);
+          renderVideoCards(false);
+          return;
+        }
+        const card = e.target.closest('.video-card');
+        if (card) {
+          const vidId = Number(card.dataset.videoId);
+          openWatchReadWorkspace(vidId);
+        }
+      });
+
+      els.loadMoreBtn.addEventListener('click', () => {
+        state.renderedCount = Math.min(state.filteredVideos.length, state.renderedCount + PAGE_SIZE);
+        renderVideoCards(true);
+      });
+
+      // Infinite scroll near bottom
+      window.addEventListener('scroll', () => {
+        if (state.activeView !== 'explore' && state.activeView !== 'saved') return;
+        if (!els.watchReadModal.classList.contains('hidden')) return;
+        if (state.renderedCount >= state.filteredVideos.length) return;
+
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
+          state.renderedCount = Math.min(state.filteredVideos.length, state.renderedCount + PAGE_SIZE);
+          renderVideoCards(true);
+        }
+      }, { passive: true });
+
+      // -----------------------------------------------------------------------
+      // 10. SEARCH, SORT, DIFFICULTY & VIEW SWITCHING
+      // -----------------------------------------------------------------------
+      let searchDebounce = null;
+      els.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        els.clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(() => {
+          if (state.activeView === 'notebooks') switchView('explore');
+          applyFiltersAndRender();
+        }, 120);
+      });
+
+      els.clearSearchBtn.addEventListener('click', () => {
+        els.searchInput.value = '';
+        state.searchQuery = '';
+        els.clearSearchBtn.classList.add('hidden');
+        applyFiltersAndRender();
+      });
+
+      els.searchSubmitBtn.addEventListener('click', () => {
+        if (state.activeView === 'notebooks') switchView('explore');
+        applyFiltersAndRender();
+      });
+
+      els.sortSelect.addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        applyFiltersAndRender();
+      });
+
+      els.randomLessonBtn.addEventListener('click', () => {
+        const pool = state.filteredVideos.length > 0 ? state.filteredVideos : VIDEO_CATALOG;
+        const randomVid = pool[Math.floor(Math.random() * pool.length)];
+        openWatchReadWorkspace(randomVid.id);
+      });
+
+      els.resetFiltersBtn.addEventListener('click', () => {
+        state.selectedTopic = 'All';
+        state.selectedDifficulty = 'All';
+        state.searchQuery = '';
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.add('hidden');
+        updateDifficultyButtonsUI();
+        applyFiltersAndRender();
+      });
+
+      els.scrollToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      function updateDifficultyButtonsUI() {
+        document.querySelectorAll('.diff-btn').forEach(btn => {
+          const isMatch = btn.dataset.diff === state.selectedDifficulty;
+          btn.className = `diff-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition ${
+            isMatch
+              ? 'font-semibold bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
+              : 'font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+          }`;
+        });
+      }
+
+      document.querySelectorAll('.diff-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDifficulty = btn.dataset.diff;
+          updateDifficultyButtonsUI();
+          if (state.activeView === 'notebooks') switchView('explore');
+          applyFiltersAndRender();
+          toggleMobileSidebar(true);
+        });
+      });
+
+      function switchView(targetView) {
+        state.activeView = targetView;
+
+        document.querySelectorAll('.nav-view-btn').forEach(btn => {
+          const active = btn.dataset.nav === targetView;
+          btn.className = `nav-view-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition ${
+            active
+              ? 'font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300'
+              : 'font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+          }`;
+        });
+
+        if (targetView === 'notebooks') {
+          els.catalogView.classList.add('hidden');
+          els.notebooksView.classList.remove('hidden');
+          renderAllSavedNotesView();
+        } else {
+          els.notebooksView.classList.add('hidden');
+          els.catalogView.classList.remove('hidden');
+        }
+      }
+
+      document.querySelectorAll('.nav-view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nav = btn.dataset.nav;
+          switchView(nav);
+          if (nav !== 'notebooks') applyFiltersAndRender();
+          toggleMobileSidebar(true);
+        });
+      });
+
+      document.getElementById('openMyNotebookBtn').addEventListener('click', () => switchView('notebooks'));
+      document.getElementById('backToExploreFromNotes').addEventListener('click', () => {
+        switchView('explore');
+        applyFiltersAndRender();
+      });
+      document.getElementById('logoHomeBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        state.selectedTopic = 'All';
+        switchView('explore');
+        applyFiltersAndRender();
+      });
+
+      // -----------------------------------------------------------------------
+      // 11. MY NOTEBOOK OVERVIEW RENDERER
+      // -----------------------------------------------------------------------
+      function renderAllSavedNotesView() {
+        const entries = Object.entries(state.notesMap)
+          .filter(([, entry]) => entry && entry.text && entry.text.trim().length > 0)
+          .sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
+
+        if (entries.length === 0) {
+          els.allSavedNotesContainer.innerHTML = `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-800">
+              <i data-lucide="notebook" class="w-10 h-10 text-slate-400 mx-auto mb-3"></i>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Your Personal Notebook is empty</h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+                Open any of the 10,000 study videos and type notes in the Scratchpad tab to build your personal study archive.
+              </p>
+            </div>
+          `;
+          lucide.createIcons();
+          return;
+        }
+
+        els.allSavedNotesContainer.innerHTML = entries.map(([idStr, entry]) => {
+          const vid = VIDEO_CATALOG[Number(idStr) - 1];
+          if (!vid) return '';
+          const dateStr = entry.updatedAt ? new Date(entry.updatedAt).toLocaleDateString() : 'Saved';
+          return `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${vid.topicId}</span>
+                    <span class="text-xs text-slate-400">Lesson #${vid.id} • Updated ${dateStr}</span>
+                  </div>
+                  <h3 class="text-base font-bold text-slate-900 dark:text-white mt-1">${escapeHtml(vid.title)}</h3>
+                </div>
+                <button data-resume-note-vid="${vid.id}" class="resume-note-btn px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition self-start">
+                  Open Watch &amp; Read
+                </button>
+              </div>
+              <pre class="whitespace-pre-wrap font-sans text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-950 p-3.5 rounded-xl border border-slate-200/70 dark:border-slate-800">${escapeHtml(entry.text)}</pre>
+            </div>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+
+        document.querySelectorAll('.resume-note-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openWatchReadWorkspace(Number(btn.dataset.resumeNoteVid));
+          });
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 12. WATCH & READ WORKSPACE (SIMULATED LESSON ENGINE, NOTES & QUIZ)
+      // -----------------------------------------------------------------------
+      function generateLessonCurriculum(video) {
+        const topic = getTopicConfig(video.topicId);
+        const chapters = [
+          {
+            label: '1. Foundations',
+            title: `Foundations of ${video.title.split('(')[0].trim()}`,
+            body: `Establishing first principles, core vocabulary, and structural assumptions in ${video.topicId} (${video.difficulty} level).`,
+            formula: topic.formula,
+            subtitle: `"Welcome to this ${video.topicId} session. First, let's clarify the foundational model behind this concept."`
+          },
+          {
+            label: '2. Core Mechanism',
+            title: `How the Core Mechanism Operates`,
+            body: `Step-by-step walkthrough of internal variables, causal pathways, and boundary conditions taught by ${video.educator}.`,
+            formula: topic.formula.split('|')[0].trim(),
+            subtitle: `"Notice how changing one core variable propagates directly through the entire system."`
+          },
+          {
+            label: '3. Applied Case',
+            title: `Real-World Quantitative Case Study`,
+            body: `Applying theoretical models to real benchmarks, production environments, and empirical datasets.`,
+            formula: `Efficiency = Output / Resource Input  [${video.topicId}]`,
+            subtitle: `"In practice, practitioners verify their intuition against real-world edge cases."`
+          },
+          {
+            label: '4. Synthesis',
+            title: `Key Takeaways & Mastery Checklist`,
+            body: `Consolidating mental models into long-term memory with structured recall prompts and next steps.`,
+            formula: `Mastery = Watch + Read + Active Recall`,
+            subtitle: `"Use the Read Notes and Quiz Check tabs on the right to lock in what you just learned."`
+          }
+        ];
+
+        const reading = {
+          summary: `This ${video.difficulty.toLowerCase()}-level ${video.topicId} lecture by ${video.educator} provides a comprehensive, structured breakdown of ${video.title}. Rather than relying on rote memorization, this module builds an intuitive mental framework connecting foundational theory directly to practical execution.`,
+          formula: topic.formula,
+          keyPoints: [
+            `First-Principles Decomposition: Break complex ${video.topicId} problems into verifiable sub-components before optimizing.`,
+            `Structural Trade-Offs: Every system balances speed, accuracy, risk, and resource constraints under real-world limits.`,
+            `Diagnostic Verification: Test edge cases early using empirical measurements and quantitative ratios.`,
+            `Cross-Disciplinary Synthesis: Connect principles from ${video.topicId} with adjacent domains for deeper pattern recognition.`
+          ],
+          caseStudy: `In modern ${video.topicId} applications, teams apply these exact frameworks to reduce systemic errors by over 40% while maintaining clear documentation and reproducible outcomes.`
+        };
+
+        const quiz = [
+          {
+            q: `What is the primary analytical focus of "${video.title}"?`,
+            options: [
+              `Building first-principles intuition and structured problem-solving in ${video.topicId}`,
+              `Memorizing unrelated historical trivia without quantitative models`,
+              `Ignoring boundary conditions and empirical verification`
+            ],
+            correct: 0
+          },
+          {
+            q: `Which formula or mental model anchors this ${video.topicId} module?`,
+            options: [
+              `Random guesswork without feedback loops`,
+              topic.formula,
+              `Linear extrapolation with zero constraints`
+            ],
+            correct: 1
+          },
+          {
+            q: `At the ${video.difficulty} level, what is the recommended study workflow on Notebook?`,
+            options: [
+              `Skip reading and avoid testing recall`,
+              `Watch the visual chapters, review the Read Notes, and pin timestamped reflections`,
+              `Play at 2x speed with audio muted and take no notes`
+            ],
+            correct: 1
+          }
+        ];
+
+        return { chapters, reading, quiz };
+      }
+
+      let activeCurriculum = null;
+
+      function openWatchReadWorkspace(videoId) {
+        const video = VIDEO_CATALOG[videoId - 1];
+        if (!video) return;
+
+        state.activeVideo = video;
+        state.isPlaying = false;
+        state.currentTimeSec = 0;
+        state.quizAnswers = {};
+        clearInterval(state.playerInterval);
+
+        activeCurriculum = generateLessonCurriculum(video);
+        const topicCfg = getTopicConfig(video.topicId);
+
+        // Header & Badges
+        els.modalTopicPill.textContent = video.topicId;
+        els.modalHeaderTitle.textContent = video.title;
+        els.detailTopicBadge.textContent = video.topicId;
+        els.detailDifficultyBadge.textContent = video.difficulty;
+        els.detailDifficultyBadge.className = `px-2.5 py-0.5 rounded-lg text-xs font-semibold border ${getDifficultyPillClasses(video.difficulty)}`;
+        els.detailVideoIdBadge.textContent = `Lesson #${String(video.id).padStart(5, '0')}`;
+        els.detailTitle.textContent = video.title;
+
+        // Channel Info
+        const initials = video.educator.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        els.detailChannelAvatar.textContent = initials;
+        els.detailChannelAvatar.style.background = topicCfg.colors[0];
+        els.detailChannelName.textContent = video.educator;
+        els.detailMetaStats.textContent = `${formatViews(video.views)} views • Published ${formatDaysAgo(video.daysAgo)} • ${formatDuration(video.durationSec)}`;
+
+        // Update Player Stage gradient
+        els.playerVisualStage.style.background = `linear-gradient(135deg, #0f172a 0%, ${topicCfg.colors[0]} 55%, #0f172a 100%)`;
+
+        // Render Chapter Markers
+        els.chapterMarkersBar.innerHTML = activeCurriculum.chapters.map((ch, idx) => `
+          <button data-chapter-idx="${idx}" class="chapter-btn text-left px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[11px] font-medium text-slate-300 truncate transition">
+            ${ch.label}
+          </button>
+        `).join('');
+
+        document.querySelectorAll('.chapter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.chapterIdx);
+            state.currentTimeSec = Math.floor((idx / activeCurriculum.chapters.length) * video.durationSec);
+            syncPlayerUI();
+            if (!state.isPlaying) togglePlayPause();
+          });
+        });
+
+        // Populate Read Companion Tab
+        els.readSummaryText.textContent = activeCurriculum.reading.summary;
+        els.readFormulaBlock.textContent = activeCurriculum.reading.formula;
+        els.readKeyPointsList.innerHTML = activeCurriculum.reading.keyPoints.map(pt => `
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span>${escapeHtml(pt)}</span>
+          </li>
+        `).join('');
+        els.readCaseStudyText.textContent = activeCurriculum.reading.caseStudy;
+
+        // Populate Personal Notebook Scratchpad
+        const existingNote = state.notesMap[video.id]?.text || '';
+        els.lessonNoteTextarea.value = existingNote;
+        els.noteSaveStatus.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> ${existingNote ? 'Loaded saved note' : 'Ready to take notes'}`;
+
+        // Populate Quiz Tab
+        renderQuizPanel();
+
+        // Populate Related Videos
+        renderRelatedVideos(video);
+
+        // Sync Buttons (Like, Save, Subscribe)
+        syncActionButtonsUI();
+        syncPlayerUI();
+        switchCompanionTab('read');
+
+        // Show Modal
+        els.watchReadModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        lucide.createIcons();
+      }
+
+      function closeWatchReadWorkspace() {
+        state.isPlaying = false;
+        clearInterval(state.playerInterval);
+        els.watchReadModal.classList.add('hidden');
+        document.body.style.overflow = '';
+        updateUserCounters();
+        if (state.activeView === 'notebooks') {
+          renderAllSavedNotesView();
+        } else {
+          renderVideoCards(false);
+        }
+      }
+
+      els.closeWatchModalBtn.addEventListener('click', closeWatchReadWorkspace);
+      els.closeWatchModalXBtn.addEventListener('click', closeWatchReadWorkspace);
+
+      // -----------------------------------------------------------------------
+      // 13. SIMULATED PLAYER PLAYBACK & SLIDE SYNCHRONIZATION
+      // -----------------------------------------------------------------------
+      function syncPlayerUI() {
+        const video = state.activeVideo;
+        if (!video || !activeCurriculum) return;
+
+        const pct = Math.min(100, (state.currentTimeSec / video.durationSec) * 100);
+        els.videoScrubber.value = pct;
+        els.videoScrubber.style.background = `linear-gradient(to right, #6366f1 ${pct}%, #334155 ${pct}%)`;
+
+        const curFormatted = formatDuration(Math.floor(state.currentTimeSec));
+        const totFormatted = formatDuration(video.durationSec);
+        els.timeDisplay.textContent = `${curFormatted} / ${totFormatted}`;
+        els.insertTimestampLabel.textContent = `+ ${curFormatted}`;
+
+        // Determine current chapter (0 to 3)
+        const chapterIdx = Math.min(3, Math.floor((state.currentTimeSec / video.durationSec) * 4));
+        const chapter = activeCurriculum.chapters[chapterIdx];
+
+        els.playerChapterBadge.textContent = `Chapter ${chapterIdx + 1}/4: ${chapter.label.replace(/^\d+\.\s*/, '')}`;
+        els.slideHeading.textContent = chapter.title;
+        els.slideBody.textContent = chapter.body;
+        els.slideFormulaBox.textContent = chapter.formula;
+        els.playerSubtitleText.textContent = chapter.subtitle;
+
+        // Highlight active chapter button
+        document.querySelectorAll('.chapter-btn').forEach((btn, idx) => {
+          btn.className = `chapter-btn text-left px-2 py-1 rounded-lg border text-[11px] font-semibold truncate transition ${
+            idx === chapterIdx
+              ? 'bg-indigo-600/30 border-indigo-500 text-white'
+              : 'bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-400'
+          }`;
+        });
+
+        // Update Play/Pause Icons
+        if (state.isPlaying) {
+          els.centerPlayOverlay.classList.add('hidden');
+          els.playPauseBtn.innerHTML = `<i data-lucide="pause" class="w-4 h-4 fill-current"></i>`;
+        } else {
+          els.centerPlayOverlay.classList.remove('hidden');
+          els.playPauseBtn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-current"></i>`;
+        }
+        lucide.createIcons();
+      }
+
+      function togglePlayPause() {
+        if (!state.activeVideo) return;
+        state.isPlaying = !state.isPlaying;
+        clearInterval(state.playerInterval);
+
+        if (state.isPlaying) {
+          if (state.currentTimeSec >= state.activeVideo.durationSec) {
+            state.currentTimeSec = 0;
+          }
+          state.playerInterval = setInterval(() => {
+            state.currentTimeSec += 0.5 * state.playbackSpeed;
+            if (state.currentTimeSec >= state.activeVideo.durationSec) {
+              state.currentTimeSec = state.activeVideo.durationSec;
+              state.isPlaying = false;
+              clearInterval(state.playerInterval);
+            }
+            syncPlayerUI();
+          }, 500);
+        }
+        syncPlayerUI();
+      }
+
+      els.playPauseBtn.addEventListener('click', togglePlayPause);
+      els.centerPlayOverlay.addEventListener('click', togglePlayPause);
+
+      els.rewindBtn.addEventListener('click', () => {
+        if (!state.activeVideo) return;
+        state.currentTimeSec = Math.max(0, state.currentTimeSec - 15);
+        syncPlayerUI();
+      });
+
+      els.forwardBtn.addEventListener('click', () => {
+        if (!state.activeVideo) return;
+        state.currentTimeSec = Math.min(state.activeVideo.durationSec, state.currentTimeSec + 15);
+        syncPlayerUI();
+      });
+
+      els.videoScrubber.addEventListener('input', (e) => {
+        if (!state.activeVideo) return;
+        const pct = Number(e.target.value);
+        state.currentTimeSec = (pct / 100) * state.activeVideo.durationSec;
+        syncPlayerUI();
+      });
+
+      els.playbackSpeedSelect.addEventListener('change', (e) => {
+        state.playbackSpeed = Number(e.target.value);
+        showToast(`Playback speed: ${state.playbackSpeed}x`);
+      });
+
+      els.qualitySelect.addEventListener('change', (e) => {
+        els.playerQualityBadge.textContent = e.target.value;
+        showToast(`Video quality set to ${e.target.value}`);
+      });
+
+      // -----------------------------------------------------------------------
+      // 14. COMPANION TABS (READ, SCRATCHPAD, QUIZ) & ACTIONS
+      // -----------------------------------------------------------------------
+      function switchCompanionTab(tabName) {
+        state.activeCompanionTab = tabName;
+
+        document.querySelectorAll('.companion-tab-btn').forEach(btn => {
+          const isActive = btn.dataset.companionTab === tabName;
+          btn.className = `companion-tab-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm transition ${
+            isActive
+              ? 'font-bold bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
+              : 'font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+          }`;
+        });
+
+        els.tabPanelRead.classList.toggle('hidden', tabName !== 'read');
+        els.tabPanelNotebook.classList.toggle('hidden', tabName !== 'notebook');
+        els.tabPanelNotebook.classList.toggle('flex', tabName === 'notebook');
+        els.tabPanelQuiz.classList.toggle('hidden', tabName !== 'quiz');
+      }
+
+      document.querySelectorAll('.companion-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchCompanionTab(btn.dataset.companionTab));
+      });
+
+      // Save Notes Logic
+      function persistCurrentNote(showNotification = false) {
+        if (!state.activeVideo) return;
+        const text = els.lessonNoteTextarea.value;
+        state.notesMap[state.activeVideo.id] = {
+          text,
+          updatedAt: Date.now()
+        };
+        saveJSON(STORAGE_KEYS.NOTES, state.notesMap);
+        updateUserCounters();
+        els.noteSaveStatus.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Saved to Notebook`;
+        lucide.createIcons();
+        if (showNotification) showToast('Study note saved to My Notebook!');
+      }
+
+      els.lessonNoteTextarea.addEventListener('input', () => persistCurrentNote(false));
+      els.saveNoteManualBtn.addEventListener('click', () => persistCurrentNote(true));
+
+      els.clearCurrentNoteBtn.addEventListener('click', () => {
+        els.lessonNoteTextarea.value = '';
+        persistCurrentNote(false);
+        showToast('Scratchpad cleared.');
+      });
+
+      function insertCurrentTimestampIntoNote() {
+        switchCompanionTab('notebook');
+        const stamp = `[${formatDuration(Math.floor(state.currentTimeSec))}] `;
+        const cur = els.lessonNoteTextarea.value;
+        const prefix = cur.length > 0 && !cur.endsWith('\n') ? '\n' : '';
+        els.lessonNoteTextarea.value = cur + prefix + stamp;
+        els.lessonNoteTextarea.focus();
+        persistCurrentNote(false);
+      }
+
+      els.insertTimestampBtn.addEventListener('click', insertCurrentTimestampIntoNote);
+      els.quickTimestampNoteBtn.addEventListener('click', insertCurrentTimestampIntoNote);
+
+      // Download Study Sheet (.TXT)
+      els.downloadStudySheetBtn.addEventListener('click', () => {
+        if (!state.activeVideo || !activeCurriculum) return;
+        const v = state.activeVideo;
+        const content = [
+          `NOTEBOOK STUDY GUIDE — LESSON #${v.id}`,
+          `Title: ${v.title}`,
+          `Discipline: ${v.topicId} | Level: ${v.difficulty} | Educator: ${v.educator}`,
+          `====================================================================`,
+          ``,
+          `EXECUTIVE SUMMARY:`,
+          activeCurriculum.reading.summary,
+          ``,
+          `CORE FORMULA / FRAMEWORK:`,
+          activeCurriculum.reading.formula,
+          ``,
+          `KEY CONCEPTS:`,
+          ...activeCurriculum.reading.keyPoints.map((p, i) => `${i + 1}. ${p}`),
+          ``,
+          `MY PERSONAL NOTES:`,
+          els.lessonNoteTextarea.value || '(No personal notes recorded yet.)'
+        ].join('\n');
+
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Notebook-${v.topicId}-Lesson-${v.id}.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Downloaded study sheet (.TXT)');
+      });
+
+      // Quiz Renderer
+      function renderQuizPanel() {
+        if (!activeCurriculum) return;
+        const questions = activeCurriculum.quiz;
+        const answeredCount = Object.keys(state.quizAnswers).length;
+        let correctCount = 0;
+        questions.forEach((q, idx) => {
+          if (state.quizAnswers[idx] === q.correct) correctCount++;
+        });
+
+        els.quizScorePill.textContent = `${correctCount} / ${questions.length} Correct`;
+
+        els.quizQuestionsContainer.innerHTML = questions.map((item, qIdx) => {
+          const chosen = state.quizAnswers[qIdx];
+          return `
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${qIdx + 1}. ${escapeHtml(item.q)}</p>
+              <div class="space-y-1.5">
+                ${item.options.map((opt, oIdx) => {
+                  let btnStyle = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-400';
+                  if (chosen !== undefined) {
+                    if (oIdx === item.correct) {
+                      btnStyle = 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold';
+                    } else if (oIdx === chosen) {
+                      btnStyle = 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300';
+                    }
+                  }
+                  return `
+                    <button
+                      data-q-idx="${qIdx}"
+                      data-o-idx="${oIdx}"
+                      class="quiz-opt-btn w-full text-left px-3 py-2 rounded-xl border text-xs transition ${btnStyle}"
+                    >
+                      ${escapeHtml(opt)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qIdx = Number(btn.dataset.qIdx);
+            const oIdx = Number(btn.dataset.oIdx);
+            state.quizAnswers[qIdx] = oIdx;
+            renderQuizPanel();
+          });
+        });
+      }
+
+      // Like, Save to Study List, Subscribe & Copy Outline
+      function toggleBookmark(videoId) {
+        if (state.savedIds.has(videoId)) {
+          state.savedIds.delete(videoId);
+          showToast('Removed from Study List');
+        } else {
+          state.savedIds.add(videoId);
+          showToast('Saved to Study List');
+        }
+        saveJSON(STORAGE_KEYS.SAVED, Array.from(state.savedIds));
+        updateUserCounters();
+      }
+
+      function syncActionButtonsUI() {
+        const v = state.activeVideo;
+        if (!v) return;
+
+        const isLiked = state.likedIds.has(v.id);
+        els.likeCountLabel.textContent = formatViews(v.likes + (isLiked ? 1 : 0));
+        els.likeVideoBtn.className = `flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+          isLiked
+            ? 'bg-indigo-600 text-white'
+            : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200'
+        }`;
+
+        const isSaved = state.savedIds.has(v.id);
+        els.bookmarkBtnLabel.textContent = isSaved ? 'Saved' : 'Save Study';
+        els.bookmarkVideoBtn.className = `flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+          isSaved
+            ? 'bg-amber-500 text-slate-950 font-bold'
+            : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200'
+        }`;
+
+        const isSub = state.subscribedChannels.has(v.educator);
+        els.subscribeBtn.textContent = isSub ? 'Subscribed ✓' : 'Subscribe';
+        els.subscribeBtn.className = `ml-2 px-4 py-2 rounded-xl text-xs font-bold transition ${
+          isSub
+            ? 'bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200'
+            : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90'
+        }`;
+      }
+
+      els.likeVideoBtn.addEventListener('click', () => {
+        if (!state.activeVideo) return;
+        const id = state.activeVideo.id;
+        if (state.likedIds.has(id)) {
+          state.likedIds.delete(id);
+        } else {
+          state.likedIds.add(id);
+          showToast('Liked lesson!');
+        }
+        saveJSON(STORAGE_KEYS.LIKED, Array.from(state.likedIds));
+        syncActionButtonsUI();
+      });
+
+      els.bookmarkVideoBtn.addEventListener('click', () => {
+        if (!state.activeVideo) return;
+        toggleBookmark(state.activeVideo.id);
+        syncActionButtonsUI();
+      });
+
+      els.subscribeBtn.addEventListener('click', () => {
+        if (!state.activeVideo) return;
+        const ch = state.activeVideo.educator;
+        if (state.subscribedChannels.has(ch)) {
+          state.subscribedChannels.delete(ch);
+          showToast(`Unsubscribed from ${ch}`);
+        } else {
+          state.subscribedChannels.add(ch);
+          showToast(`Subscribed to ${ch}`);
+        }
+        saveJSON(STORAGE_KEYS.SUBS, Array.from(state.subscribedChannels));
+        syncActionButtonsUI();
+      });
+
+      els.copyOutlineBtn.addEventListener('click', () => {
+        if (!state.activeVideo || !activeCurriculum) return;
+        const outline = `${state.activeVideo.title} (${state.activeVideo.topicId})\nFormula: ${activeCurriculum.reading.formula}\nSummary: ${activeCurriculum.reading.summary}`;
+        copyTextSafe(outline);
+      });
+
+      function renderRelatedVideos(currentVideo) {
+        // Pick 6 deterministic related videos in the same topic
+        const sameTopic = VIDEO_CATALOG.filter(v => v.topicId === currentVideo.topicId && v.id !== currentVideo.id);
+        const startIdx = (currentVideo.id * 7) % Math.max(1, sameTopic.length - 6);
+        const picks = sameTopic.slice(startIdx, startIdx + 6);
+
+        els.relatedVideosList.innerHTML = picks.map(v => `
+          <div data-rel-id="${v.id}" class="related-vid-item cursor-pointer flex items-center gap-3 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/80 transition">
+            <div class="w-28 aspect-video rounded-lg overflow-hidden shrink-0 relative">
+              ${createThumbnailSVG(v)}
+              <span class="absolute bottom-1 right-1 px-1.5 py-0.2 rounded bg-black/80 text-white font-mono text-[9px]">${formatDuration(v.durationSec)}</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold text-slate-900 dark:text-white line-clamp-2 leading-snug">${escapeHtml(v.title)}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">${escapeHtml(v.educator)}</p>
+              <p class="text-[10px] text-slate-400">${v.difficulty} • ${formatViews(v.views)} views</p>
+            </div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.related-vid-item').forEach(el => {
+          el.addEventListener('click', () => {
+            openWatchReadWorkspace(Number(el.dataset.relId));
+          });
+        });
+      }
+
+      // Keyboard Shortcuts inside Modal (Space = Play/Pause, Escape = Close)
+      document.addEventListener('keydown', (e) => {
+        if (els.watchReadModal.classList.contains('hidden')) return;
+        if (document.activeElement === els.lessonNoteTextarea || document.activeElement === els.searchInput) return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          togglePlayPause();
+        } else if (e.code === 'Escape') {
+          closeWatchReadWorkspace();
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // 15. INITIALIZE APP
+      // -----------------------------------------------------------------------
+      initTheme();
+      updateUserCounters();
+      renderTopicNavigation();
+      applyFiltersAndRender();
+    })();
+  </script>
+</body>
+</html>
